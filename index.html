@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>To Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    background: white;
+    width: 400px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-section{
+    display: flex;
+    gap: 10px;
+}
+
+.input-section input{
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid gray;
+}
+
+.input-section button{
+    padding: 10px 15px;
+    border: none;
+    background: green;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.input-section button:hover{
+    background: darkgreen;
+}
+
+.search-section{
+    display: flex;
+    gap: 10px;
+}
+
+.search-section input{
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid gray;
+}
+
+.search-section button{
+    padding: 10px 15px;
+    border: none;
+    background: green;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search-section button:hover{
+    background: darkgreen;
+}
+
+.task-info{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+ul{
+    margin-top: 20px;
+}
+
+li{
+    list-style: none;
+    background: #f5f5f5;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.completed{
+    text-decoration: line-through;
+    color: gray;
+}
+
+.btn-group{
+    display: flex;
+    gap: 8px;
+}
+
+.complete-btn{
+    background: green;
+    color: white;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-btn{
+    background: red;
+    color: white;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+<body style="background-image: url(https://img.freepik.com/premium-photo/creative-flat-lay-mockup-design-workspace-top-view-composition-with-white-notebook-list-stationery-pink-background_89386-4818.jpg);">
+
+    <div class="container">
+        <h1>📝 To Do List</h1>
+
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter item">
+            <button onclick="addTask()">Add</button>
+        </div>
+     <br>
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Search item" onkeyup="searchTask()">
+            <button onclick="searchTask()">search</button>
+        </div>
+
+        <div class="task-info">
+            <p>Total: <span id="totalTask">0</span></p>
+            <p>Completed: <span id="completedTask">0</span></p>
+            <p>Pending: <span id="pendingTask">0</span></p>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function addTask() {
+    let taskValue = document.getElementById("taskInput").value.trim();
+    if (taskValue === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    let checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    li.appendChild(checkbox);
+
+    let span = document.createElement("span");
+    span.textContent = taskValue;
+    li.appendChild(span);
+
+    document.getElementById("taskList").appendChild(li);
+
+    updateCounters();
+
+    checkbox.addEventListener("change", function() {
+        if (checkbox.checked) {
+            li.classList.add("completed");
+        } else {
+            li.classList.remove("completed");
+        }
+        updateCounters();
+    });
+
+    document.getElementById("taskInput").value = "";
+}
+
+function updateCounters() {
+    let total = document.getElementById("taskList").children.length;
+    let completed = document.querySelectorAll("#taskList .completed").length;
+    let pending = total - completed;
+
+    document.getElementById("totalTask").textContent = total;
+    document.getElementById("completedTask").textContent = completed;
+    document.getElementById("pendingTask").textContent = pending;
+}
+function search() {
+    let search_item = document.getElementById("searchInput").value.toLowerCase();
+    let tasks = document.querySelectorAll("#taskList li");
+    tasks.forEach(function(task) {
+        let span = task.querySelector("span");
+        let text = span ? span.textContent.toLowerCase() : task.textContent.toLowerCase();
+        if (search_item === "") {
+            task.style.display = "flex";
+        } 
+        else if (text.includes(search_item)) {
+            task.style.display = "flex";
+        } 
+        else {
+            task.style.display = "none";
+        }
+    });
+    updateCounters();
+}
+    </script>
+    
+       
+   
+</body>
+</html>
